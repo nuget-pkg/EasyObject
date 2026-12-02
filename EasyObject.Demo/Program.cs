@@ -30,6 +30,7 @@ public class Program {
             //SetupConsoleEncoding(); /* Default is UTF8: (Since 2026.04.02) */
             //ShowDetail = true;
             //EmojiCompatibleEnvironment = true; /* !! NEW FEATURE !! */
+            JsonParser = new Global.ParlotJsonHandler();
             UseAnsiConsole = true;
             DebugOutput = true;
             Pass();
@@ -46,7 +47,7 @@ public class Program {
             Log(xml01);
             var xml01Eo = NewtonsoftJsonUtil.DeserializeFromXml(xml01);
             Log(xml01Eo);
-            Environment.Exit(0);
+            //Environment.Exit(0);
             WriteLine("(1)");
             var eoNull = Null;
             Log(eoNull.ToJson());
