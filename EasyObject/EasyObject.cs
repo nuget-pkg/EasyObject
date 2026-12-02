@@ -1736,27 +1736,13 @@ public class
         if (filePath == null) filePath = "UNKNOWN FILE"; else filePath = HyperOperatingSystem.GetBaseName(filePath, strongAlgorithm: true);
         var lineNum = CuurentStackFrame()?.GetFileLineNumber();
         if (lineNum == null) lineNum = 0;
-
-        //string testName = TestContext.CurrentContext.Test.Name;
-        //if (testName == "AdhocTestMethod")
-        //{
-        //    //if (message == null) message = "";
-        //    Echo(CurrentSourceCodeLine(), title: $"⁅markup⁆[cyan]✅❝▶▶▶ REACHED ﴾{filePath}:{lineNum}﴿ ▶▶▶❞✅[/]");
-        //}
-        //else
-        //{
-        //    //if (message == null) message = "";
-        //    Echo(CurrentSourceCodeLine(), title: $"✅❝▶▶▶ REACHED {testName}﴾{filePath}:{lineNum}﴿ ▶▶▶❞✅");
-        //}
         if (testName == null)
         {
-            //if (message == null) message = "";
-            Log(CurrentSourceCodeLine(), title: $"✅❝▶▶▶ REACHED ﴾{filePath}:{lineNum}﴿ ▶▶▶❞✅", dontShowLineNumbers: true);
+            Echo(CurrentSourceCodeLine(), title: $"✅❝▶▶▶ REACHED ﴾{filePath}:{lineNum}﴿ ▶▶▶❞✅");
         }
         else
         {
-            //if (message == null) message = "";
-            Log(CurrentSourceCodeLine(), title: $"✅❝▶▶▶ REACHED {testName}﴾{filePath}:{lineNum}﴿ ▶▶▶❞✅", dontShowLineNumbers: true);
+            Echo(CurrentSourceCodeLine(), title: $"✅❝▶▶▶ REACHED {testName}﴾{filePath}:{lineNum}﴿ ▶▶▶❞✅");
         }
     }
     private static class NativeMethods
