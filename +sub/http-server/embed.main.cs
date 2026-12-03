@@ -1,4 +1,5 @@
 //css_nuget EasyObject
+//css_nuget ParlotJsoncParser
 //css_nuget EmbedIO
 //css_nuget Stubble.Core
 //css_nuget YoutubeExplode
@@ -18,6 +19,8 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using static Global.EasyObject;
+
+//Global.EasyObject.JsonParser = new Global.ParlotJsonHandler();
 
 var server = new TestServer();
 {
