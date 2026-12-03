@@ -146,13 +146,15 @@ namespace Global {
                 else if (x.IsObject)
                 {
                     Dictionary<string, EasyObject> oldDict = x.RealDictionary!;
-                        var keys = oldDict.Keys.Take((int)maxCount).ToList(); ;
-                        Dictionary<string, EasyObject> newDict = new Dictionary<string, EasyObject>();
-                        for (int i = 0; i < Math.Min(keys.Count, maxCount); i++)
-                        {
-                            newDict[keys[i]] = TrimCount(oldDict[keys[i]], maxCount: maxCount);
-                        }
-                        return EasyObject.FromObject(newDict);
+                    //var keys = oldDict.Keys.Take((int)maxCount).ToList();
+                    var keys = oldDict.Keys.ToList();
+                    Dictionary<string, EasyObject> newDict = new Dictionary<string, EasyObject>();
+                    //for (int i = 0; i < Math.Min(keys.Count, maxCount); i++)
+                    for (int i = 0; i < keys.Count; i++)
+                    {
+                        newDict[keys[i]] = TrimCount(oldDict[keys[i]], maxCount: maxCount);
+                    }
+                    return EasyObject.FromObject(newDict);
                 }
             }
             return EasyObject.FromObject(x);

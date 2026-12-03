@@ -57,8 +57,10 @@ public class AssertCapabilitiesTest
         DebugOutput = true;
         Pass(System.Reflection.MethodBase.GetCurrentMethod().Name);
         EasyObject eo = NewArray(NewArray(NewObject("a", NewObject("b", 222, "d", 111), "b", 20, "c", 30), 11, 22, 33), "a", "b", "c");
+        Echo(eo, "eo");
         Pass(System.Reflection.MethodBase.GetCurrentMethod().Name);
-        Log(eo, maxCount: 2, hideKeys: ["b"], title: "1");
+        Echo(eo, maxCount: 2, title: "0");
+        Echo(eo, maxCount: 2, hideKeys: ["b"], title: "1");
         eo.Trim(maxCount: 2, hideKeys: ["b"], maxDepth: 3);
         Pass(System.Reflection.MethodBase.GetCurrentMethod().Name);
         AssertIdentical(actual: eo.ToJson(), expected: """[[{"a":{},"c":30},11],"a"]""");
