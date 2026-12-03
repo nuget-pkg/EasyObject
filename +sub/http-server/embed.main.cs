@@ -20,7 +20,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using static Global.EasyObject;
 
-//Global.EasyObject.JsonParser = new Global.ParlotJsonHandler();
+Global.EasyObject.JsonParser = new Global.ParlotJsonHandler();
 
 var server = new TestServer();
 {
