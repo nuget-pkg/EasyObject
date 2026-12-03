@@ -23,6 +23,8 @@ using System.Linq;
 using System.Xml.Linq;
 using Global;
 using static Global.HyperOperatingSystem;
+using Newtonsoft.Json.Linq;
+
 public class Program {
     public static void Main(string[] args) {
         // ReSharper disable HeuristicUnreachableCode
@@ -129,33 +131,6 @@ public class Program {
             Log(dict);
             Log(dict["a"].Cast<double>());
             foreach (var e in i.Dynamic) Log(e);
-            ////var bigJson = File.ReadAllText("assets/qiita-9ea0c8fd43b61b01a8da.json");
-            var bigJson =
-                File.ReadAllText(HyperOperatingSystem.GitProjectFile(GetCwd(), "assets",
-                    "qiita-9ea0c8fd43b61b01a8da.json")!); /**/
-            //Log(bigJson);
-            var sw = new Stopwatch();
-            TimeSpan ts;
-            sw.Start();
-            for (var c = 0; c < 5; c++) {
-                //var test = FromJson(bigJson);
-            }
-            sw.Stop();
-            WriteLine("■EasyObject");
-            ts = sw.Elapsed;
-            WriteLine($"　{ts}");
-            WriteLine($"　{ts.Hours}時間 {ts.Minutes}分 {ts.Seconds}秒 {ts.Milliseconds}ミリ秒");
-            WriteLine($"　{sw.ElapsedMilliseconds}ミリ秒");
-            sw.Start();
-            for (var c = 0; c < 5; c++) {
-                //JObject jsonObject = JObject.Parse(bigJson);
-            }
-            sw.Stop();
-            WriteLine("■Newtonsoft.Json");
-            ts = sw.Elapsed;
-            WriteLine($"　{ts}");
-            WriteLine($"　{ts.Hours}時間 {ts.Minutes}分 {ts.Seconds}秒 {ts.Milliseconds}ミリ秒");
-            WriteLine($"　{sw.ElapsedMilliseconds}ミリ秒");
             //var list01_txt = File.ReadAllText("assets/list01.txt");
             //var list01_txt = File.ReadAllText("assets/mydict.txt");
             //Log(list01_txt);
@@ -501,6 +476,35 @@ public class Program {
             if (false) throw new NotImplementedException();
             //
             Pass();
+            ////var bigJson = File.ReadAllText("assets/qiita-9ea0c8fd43b61b01a8da.json");
+            var bigJson =
+                File.ReadAllText(HyperOperatingSystem.GitProjectFile(GetCwd(), "assets",
+                    "qiita-9ea0c8fd43b61b01a8da.json")!); /**/
+            //Log(bigJson);
+            var sw = new Stopwatch();
+            TimeSpan ts;
+            sw.Start();
+            for (var c = 0; c < 50; c++)
+            {
+                var test = FromJson(bigJson);
+            }
+            sw.Stop();
+            WriteLine("■EasyObject");
+            ts = sw.Elapsed;
+            WriteLine($"　{ts}");
+            WriteLine($"　{ts.Hours}時間 {ts.Minutes}分 {ts.Seconds}秒 {ts.Milliseconds}ミリ秒");
+            WriteLine($"　{sw.ElapsedMilliseconds}ミリ秒");
+            sw.Start();
+            for (var c = 0; c < 50; c++)
+            {
+                JObject jsonObject = JObject.Parse(bigJson);
+            }
+            sw.Stop();
+            WriteLine("■Newtonsoft.Json");
+            ts = sw.Elapsed;
+            WriteLine($"　{ts}");
+            WriteLine($"　{ts.Hours}時間 {ts.Minutes}分 {ts.Seconds}秒 {ts.Milliseconds}ミリ秒");
+            WriteLine($"　{sw.ElapsedMilliseconds}ミリ秒");
         }
         catch (Exception ex) {
             Abort(ex); // !! throw new NotImplementedException(); GOES HERE !!
