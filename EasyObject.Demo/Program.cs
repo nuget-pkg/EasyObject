@@ -30,7 +30,7 @@ public class Program {
             //SetupConsoleEncoding(); /* Default is UTF8: (Since 2026.04.02) */
             //ShowDetail = true;
             //EmojiCompatibleEnvironment = true; /* !! NEW FEATURE !! */
-            JsonParser = new Global.ParlotJsonHandler();
+            //JsonParser = new Global.ParlotJsonHandler();
             UseAnsiConsole = true;
             DebugOutput = true;
             Pass();

@@ -64,7 +64,8 @@ public class
     public static bool ____InternalDebugOutput____ = false;
     public static bool EmojiCompatibleEnvironment = true; /**/
 #if true
-    public static readonly IParseJson DefaultJsonParser = new CSharpLispLanguageHandler(true);
+    //public static readonly IParseJson DefaultJsonParser = new CSharpLispLanguageHandler(true);
+    public static readonly IParseJson DefaultJsonParser = new Global.ParlotJsonHandler();
 #else
     public static readonly IParseJson DefaultJsonParser = new NewtonsoftJsonHandler();
 #endif
