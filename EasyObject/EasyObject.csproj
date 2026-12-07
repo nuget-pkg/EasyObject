@@ -3,7 +3,7 @@
         <TargetFrameworks>net462;net8.0</TargetFrameworks>
         <IsPackable>true</IsPackable>
         <LangVersion>latest</LangVersion>
-        <Version>2026.1203.2244.35</Version>
+        <Version>2026.1207.1647.05</Version>
         <Nullable>enable</Nullable>
         <ImplicitUsings>disable</ImplicitUsings>
         <RootNamespace>EasyObject</RootNamespace>
@@ -61,7 +61,7 @@
         <PackageReference Include="HyperOperatingSystem" Version="2026.406.357.55" />
         <!--<PackageReference Include="JsoncParser" Version="2026.618.544.27" />-->
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-		<PackageReference Include="ParlotJsoncParser" Version="2026.1203.2141.23" />
+		<PackageReference Include="ParlotJsoncParser" Version="2026.1207.1638.4" />
 		<!--<PackageReference Include="NUnit" Version="4.6.1" />-->
         <PackageReference Include="PlainObjectInterface" Version="2026.122.1836.32" />
         <PackageReference Include="PlainObjectConverter" Version="2026.617.1521.39" />
