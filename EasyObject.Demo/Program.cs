@@ -29,7 +29,6 @@ public class Program {
     public static void Main(string[] args) {
         // ReSharper disable HeuristicUnreachableCode
         try {
-            //SetupConsoleEncoding(); /* Default is UTF8: (Since 2026.04.02) */
             //ShowDetail = true;
             //EmojiCompatibleEnvironment = true; /* !! NEW FEATURE !! */
             //JsonParser = new Global.ParlotJsonHandler();
@@ -43,7 +42,6 @@ public class Program {
             string? notBound = null;
             //ExpectBound(notBound, new { notBound });
             //Break("after ⭕️ハロー©⭕️");
-            //TerminateOnFailure(new Exception("I FOUND A PROBLEM"), hint: new { TOM = "FOOLISH !!" }, 777);
             // !! JSON ⇔ XML CONVERSION !!
             var xml01 = NewtonsoftJsonUtil.SerializeToToXml(new { doc = new { x = 1, y = "xyz" } });
             Log(xml01);
