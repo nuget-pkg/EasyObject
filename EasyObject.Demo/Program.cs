@@ -174,6 +174,7 @@ public class Program {
             Log(new { abc = 123, xyz = "abc" });
             Log(FullName(new { abc = 123, xyz = "abc" }));
             var trimmedJson = """
+                              #! /usr/bin/env easyobject
                               {
                                 "x a": [
                                   1,
@@ -502,6 +503,15 @@ public class Program {
             WriteLine($"　{ts}");
             WriteLine($"　{ts.Hours}時間 {ts.Minutes}分 {ts.Seconds}秒 {ts.Milliseconds}ミリ秒");
             WriteLine($"　{sw.ElapsedMilliseconds}ミリ秒");
+            //
+            var jsonList = """
+            #! /usr/bin/env easyobject
+            { a: 123, b: 456 },
+            { a: 789, b: 987 }
+            { a: 111, b: 222 }
+            """;
+            var eoList = FromJsonList(jsonList);
+            Echo(eoList, "eoList");
         }
         catch (Exception ex) {
             Abort(ex); // !! throw new NotImplementedException(); GOES HERE !!

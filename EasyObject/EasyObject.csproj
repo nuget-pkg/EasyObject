@@ -3,7 +3,7 @@
         <TargetFrameworks>net462;net8.0</TargetFrameworks>
         <IsPackable>true</IsPackable>
         <LangVersion>latest</LangVersion>
-        <Version>2026.1224.1952.28</Version>
+        <Version>2026.1225.1603.52</Version>
         <Nullable>enable</Nullable>
         <ImplicitUsings>disable</ImplicitUsings>
         <RootNamespace>EasyObject</RootNamespace>

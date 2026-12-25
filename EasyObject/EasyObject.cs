@@ -13,6 +13,8 @@ using Universal;
 using Zx;
 using static Zx.Env;
 using System.Threading.Tasks;
+using Core;
+
 
 
 #if USE_SPECTRE_CONSOLE
@@ -399,6 +401,12 @@ public class
     public static EasyObject FromJson(string? json, bool ignoreErrors = false)
     {
         if (json == null) return Null;
+        if (json.StartsWith("#!"))
+        {
+            var lines = TextToLines(json);
+            lines = lines.Skip(1).ToList();
+            json = string.Join("\n", lines);
+        }
         if (!ignoreErrors) return new EasyObject(JsonParser!.ParseJson(json));
         try
         {
@@ -407,6 +415,39 @@ public class
         catch (Exception)
         {
             return new EasyObject(null);
+        }
+    }
+    public static List<EasyObject> FromJsonList(string? json, bool ignoreErrors = false)
+    {
+        if (json == null) return new List<EasyObject>();
+        if (json.StartsWith("#!"))
+        {
+            var lines = TextToLines(json);
+            lines = lines.Skip(1).ToList();
+            json = string.Join("\n", lines);
+        }
+        List<EasyObject> result = new List<EasyObject>();
+        if (!ignoreErrors)
+        {
+            var seq = JsonParser!.ParseJsonSequence(json);
+            for (int i = 0; i < seq.Length; i++)
+            {
+                result.Add(new EasyObject(seq[i]));
+            }
+            return result;
+        }
+        try
+        {
+            var seq = JsonParser!.ParseJsonSequence(json);
+            for (int i = 0; i < seq.Length; i++)
+            {
+                result.Add(new EasyObject(seq[i]));
+            }
+            return result;
+        }
+        catch (Exception)
+        {
+            return new List<EasyObject>();
         }
     }
     public static EasyObject FromFile(string path, bool ignoreErrors = false)
