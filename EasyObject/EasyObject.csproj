@@ -3,7 +3,7 @@
         <TargetFrameworks>net462;net8.0</TargetFrameworks>
         <IsPackable>true</IsPackable>
         <LangVersion>latest</LangVersion>
-        <Version>2026.1225.1603.52</Version>
+        <Version>2026.1225.2027.24</Version>
         <Nullable>enable</Nullable>
         <ImplicitUsings>disable</ImplicitUsings>
         <RootNamespace>EasyObject</RootNamespace>
@@ -53,7 +53,10 @@
     <ItemGroup>
         <None Include="README.md" Pack="true" PackagePath="" />
     </ItemGroup>
-    <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+	<PropertyGroup>
+		<DefineConstants>$(DefineConstants);USE_PARLOT</DefineConstants>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
         <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
         <PackageReference Include="System.Dynamic.Runtime" Version="4.3.0" />
     </ItemGroup>
@@ -61,7 +64,7 @@
         <PackageReference Include="HyperOperatingSystem" Version="2026.406.357.55" />
         <!--<PackageReference Include="JsoncParser" Version="2026.618.544.27" />-->
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-		<PackageReference Include="ParlotJsoncParser" Version="2026.1224.1939.45" />
+		<PackageReference Include="ParlotJsoncParser" Version="2026.1225.2011.17" />
 		<!--<PackageReference Include="NUnit" Version="4.6.1" />-->
         <PackageReference Include="PlainObjectInterface" Version="2026.122.1836.32" />
         <PackageReference Include="PlainObjectConverter" Version="2026.617.1521.39" />

@@ -481,6 +481,7 @@ public class Program {
             //Log(bigJson);
             var sw = new Stopwatch();
             TimeSpan ts;
+            GC.Collect();
             sw.Start();
             for (var c = 0; c < 50; c++)
             {
@@ -492,6 +493,7 @@ public class Program {
             WriteLine($"　{ts}");
             WriteLine($"　{ts.Hours}時間 {ts.Minutes}分 {ts.Seconds}秒 {ts.Milliseconds}ミリ秒");
             WriteLine($"　{sw.ElapsedMilliseconds}ミリ秒");
+            GC.Collect();
             sw.Start();
             for (var c = 0; c < 50; c++)
             {

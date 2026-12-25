@@ -46,6 +46,6 @@
         </Content>
     </ItemGroup>
     <ItemGroup>
-      <PackageReference Include="ParlotJsoncParser" Version="2026.1224.1939.45" />
+      <PackageReference Include="ParlotJsoncParser" Version="2026.1225.2011.17" />
     </ItemGroup>
 </Project>
