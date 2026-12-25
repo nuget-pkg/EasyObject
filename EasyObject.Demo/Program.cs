@@ -30,8 +30,7 @@ public class Program {
         // ReSharper disable HeuristicUnreachableCode
         try {
             //ShowDetail = true;
-            //EmojiCompatibleEnvironment = true; /* !! NEW FEATURE !! */
-            //JsonParser = new Global.ParlotJsonHandler();
+            //EmojiCompatibleEnvironment = false;
             UseAnsiConsole = true;
             DebugOutput = true;
             Pass();
