@@ -514,6 +514,9 @@ public class Program {
             """;
             var eoList = FromJsonList(jsonList);
             Echo(eoList, "eoList");
+            trimTest = FromJson(trimmedJson);
+            Log(trimTest);
+            trimTest.Dump(hideKeys: ["a"]);
         }
         catch (Exception ex) {
             Abort(ex); // !! throw new NotImplementedException(); GOES HERE !!
